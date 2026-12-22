@@ -57,7 +57,7 @@ npm run build
 npm test
 ```
 
-`#island-7` in the address opens an island, and `#lesson-12.2` opens a lesson.
+`#island-7` in the address opens an island, `#lesson-12.2` a lesson and `#boss-3` a boss.
 
 ## Search engines and assistants
 
