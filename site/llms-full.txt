@@ -1,0 +1,1314 @@
+# Gradient Ascent
+
+> A free 3D browser game that teaches artificial intelligence from school maths to open research questions: 19 subjects, each with an interactive 3D lab, and 133 short lessons with an animated illustration and a quiz question. Seven bosses, build projects and spaced review included. Made by Tim Borovkov (https://timb.dev). Open source under MIT: https://github.com/timborovkov/gradient-ascent
+
+## 1. Foundational mathematics
+
+Refresh school-level mathematics and become comfortable with notation, functions and proofs. Where AI uses this: A neuron computes a weighted sum, f(x) = Σᵢ wᵢxᵢ + b. Learn to read this as naturally as code.
+
+Page: https://gradient-ascent.timb.dev/learn/foundational-mathematics/
+
+### Arithmetic: fractions, ratios and percentages
+
+Formula: 3/4 = 0.75 = 75%
+
+A fraction, a ratio and a percentage are three spellings of one comparison. In AI you meet them constantly: accuracy is a fraction, a train/test split is a ratio, and dropout is a percentage. Watch the base: going from 80% to 90% accuracy is a 10-point gain, but it halves the error rate.
+
+Q: A model's error falls from 4% to 3%. What is the relative reduction in error?
+A: 25%
+
+### Algebra: equations, inequalities and polynomials
+
+Formula: ax² + bx + c = 0
+
+Algebra lets you manipulate a quantity before you know it. Equations pin values down, inequalities carve out regions, and polynomials build curves out of powers of x. A classifier's decision rule, such as 2x + y > 3, is just an inequality that splits space in two.
+
+Q: What does the inequality 2x + y > 3 describe in the plane?
+A: A half-plane on one side of a line
+
+### Functions: domains, ranges, composition and inverses
+
+Formula: (g ∘ f)(x) = g(f(x))
+
+A function maps each input in its domain to exactly one output. Composition feeds one function's output into the next, which is precisely what a deep network does, layer after layer. An inverse undoes a function, and exists only when no two inputs share an output.
+
+Q: Why does f(x) = x² have no inverse over all real numbers?
+A: 2 and −2 both map to 4
+
+### Exponents, logarithms and trigonometry (including radians)
+
+Formula: log(ab) = log a + log b
+
+A logarithm asks which exponent produces a number, and turns products into sums. That is why models add log-probabilities instead of multiplying thousands of tiny probabilities, which would underflow to zero. Radians measure angle by arc length: a full turn is 2π, and in radians the derivative of sin x is simply cos x.
+
+Q: Why do models add log-probabilities rather than multiply probabilities?
+A: Long products of small numbers underflow to zero
+
+### Set theory, mathematical logic and proofs
+
+Formula: (P ⇒ Q) ≡ (¬Q ⇒ ¬P)
+
+Sets collect objects, logic connects statements, and proofs chain statements so the conclusion cannot fail if the premises hold. The contrapositive is the workhorse: "if P then Q" says exactly the same as "if not Q then not P". The converse, "if Q then P", is a different claim.
+
+Q: "If a function is differentiable, it is continuous." Which statement is equivalent?
+A: If it is not continuous, it is not differentiable
+
+### Sequences, series, summation and convergence
+
+Formula: Σₙ rⁿ = 1/(1 − r), |r| < 1
+
+Σ is a for-loop with an accumulator. A series converges when its partial sums settle on a value. The geometric series is worth memorising: it explains why discounted rewards in reinforcement learning stay finite, and what the effective window of a moving average is.
+
+Q: What is 1 + 0.9 + 0.9² + 0.9³ + … ?
+A: 10
+
+### Combinatorics and complex numbers
+
+Formula: C(n,k) = n! / (k!(n−k)!)
+
+Combinatorics counts possibilities without listing them, and shows how fast search spaces explode. Complex numbers a + bi add a second axis; multiplying by e^{iθ} rotates by θ. Fourier transforms and the rotary position embeddings in many language models both rest on that rotation.
+
+Q: Geometrically, what does multiplying a complex number by i do?
+A: Rotates it by 90°
+
+## 2. Linear algebra
+
+Neural networks are built from transformations of vectors, matrices and tensors. Where AI uses this: Embeddings, attention, neural layers, PCA, compression and LoRA.
+
+Page: https://gradient-ascent.timb.dev/learn/linear-algebra/
+
+### Scalars, vectors, matrices and tensors
+
+Formula: x ∈ ℝ, v ∈ ℝⁿ, A ∈ ℝᵐˣⁿ
+
+A scalar is one number, a vector a list, a matrix a grid; in ML, "tensor" means an array with any number of axes. A batch of 32 colour images at 224×224 is a tensor of shape 32×3×224×224. Tracking shapes is half the work of reading model code.
+
+Q: A batch of 8 sentences, 100 tokens each, with 512-number embeddings has what shape?
+A: 8 × 100 × 512
+
+### Vector operations, dot and outer products, norms and distances
+
+Formula: a·b = ‖a‖‖b‖ cos θ
+
+The dot product multiplies matching entries and adds them, measuring how far two vectors point the same way. It returns a number; the outer product abᵀ returns a whole rank-1 matrix. A norm is a length, and distance is the norm of a difference. Attention scores are dot products.
+
+Q: Two non-zero vectors have a dot product of 0. What does this tell you?
+A: They are perpendicular
+
+### Matrix multiplication and systems of linear equations
+
+Formula: (AB)ᵢⱼ = Σₖ Aᵢₖ Bₖⱼ
+
+Each entry of AB is a row of A dotted with a column of B, so the inner sizes must match. Applying AB to a vector means apply B first, then A. Solving Ax = b asks: which combination of A's columns produces b?
+
+Q: A is 3×4 and B is 4×2. What shape is AB?
+A: 3 × 2
+
+### Linear transformations, vector spaces, bases and dimension
+
+Formula: T(au + bv) = aT(u) + bT(v)
+
+A linear map keeps grid lines parallel and evenly spaced, and fixes the origin. Its matrix records just one thing: where each basis vector lands, column by column. A basis is a minimal set of directions that reaches everything, and its size is the dimension.
+
+Q: What do the columns of a matrix tell you?
+A: Where the basis vectors land
+
+### Linear independence, orthogonality and projections
+
+Formula: proj_u(v) = (v·u / u·u) u
+
+Vectors are independent when none can be built from the others. Orthogonal vectors are perpendicular, the cleanest kind of independence. A projection drops a vector's shadow onto a line or subspace. Least-squares regression is exactly this: the prediction is the target's shadow on the space of the features.
+
+Q: In least squares, how does the residual relate to the space spanned by the features?
+A: It is orthogonal to it
+
+### Rank, determinants and inverse matrices
+
+Formula: A⁻¹ exists ⇔ det A ≠ 0
+
+The determinant is the factor by which a map scales volume; its sign shows whether orientation flips. Rank counts the dimensions that survive. If the determinant is 0, space has been flattened, information is lost, and no inverse can restore it.
+
+Q: A 3×3 matrix has determinant 0. What must be true?
+A: It collapses space to a plane or less
+
+### Eigenvalues, eigenvectors and singular value decomposition (SVD)
+
+Formula: Av = λv,   A = UΣVᵀ
+
+An eigenvector keeps its direction under a map and is only scaled, by its eigenvalue. SVD goes further: every matrix is a rotation (perhaps with a flip), an axis-aligned stretch, then another. Keeping only the largest stretches gives the best low-rank approximation, the idea behind PCA and compression.
+
+Q: How do you get the best rank-k approximation of a matrix?
+A: Keep the k largest singular values
+
+### Positive definite matrices, high-dimensional geometry and tensor operations
+
+Formula: xᵀAx > 0 for all x ≠ 0
+
+A positive definite matrix describes a bowl: every direction curves upward. High dimensions break intuition: random vectors are almost always nearly perpendicular, and most of a ball's volume lies near its surface. LoRA uses this structure, fine-tuning a big matrix with a small low-rank update W + BA.
+
+Q: Pick two random directions in 10,000 dimensions. What angle do you expect?
+A: Close to 90°
+
+## 3. Calculus
+
+Calculus describes how a model’s output changes as its parameters change. Where AI uses this: Backpropagation efficiently applies the chain rule. Gradient descent updates parameters in the direction of decreasing loss.
+
+Page: https://gradient-ascent.timb.dev/learn/calculus/
+
+### Limits, continuity, derivatives and differentiation rules
+
+Formula: f′(x) = lim (f(x+h) − f(x)) / h
+
+A derivative is the slope you see after zooming in until the curve looks straight. The limit makes "zooming in forever" precise. Sum, product and quotient rules let you differentiate complicated expressions from simple parts. ReLU is continuous but has a corner at 0, so frameworks simply pick a value there.
+
+Q: If f′(3) = −2, what happens to f as x rises slightly above 3?
+A: It falls at about 2 units per unit of x
+
+### Chain rule, integration and the fundamental theorem of calculus
+
+Formula: dy/dx = dy/du · du/dx
+
+The chain rule multiplies rates through a pipeline: if u changes 3× as fast as x, and y 2× as fast as u, then y changes 6× as fast as x. Backpropagation is this rule applied from output to input. Integration accumulates, and the fundamental theorem says it undoes differentiation.
+
+Q: What is the derivative of (3x + 1)²?
+A: 6(3x + 1)
+
+### Taylor series
+
+Formula: f(x+h) ≈ f(x) + f′(x)h + ½f″(x)h²
+
+Near any point, a smooth function looks like a line; look closer and it is a parabola, then a cubic. Taylor series make this exact. Gradient descent trusts the linear term, Newton's method trusts the quadratic one, and the neglected terms explain why large steps fail.
+
+Q: Why does gradient descent need a small enough learning rate?
+A: Its linear approximation only holds nearby
+
+### Partial derivatives and multivariable functions
+
+Formula: ∂f/∂x with y held fixed
+
+A partial derivative wiggles one input while freezing the rest. For a loss with a billion parameters, each weight has its own partial derivative: how much would the loss move if only this weight moved?
+
+Q: For f(x, y) = x²y, what is ∂f/∂x?
+A: 2xy
+
+### Gradients, directional derivatives, Jacobians and Hessians
+
+Formula: ∇f = (∂f/∂x₁, …, ∂f/∂xₙ)
+
+The gradient collects all partial derivatives and points in the steepest uphill direction. A Jacobian does the same for functions with many outputs. The Hessian holds second derivatives, describing curvature: all positive eigenvalues mean a bowl, mixed signs a saddle.
+
+Q: At a critical point the Hessian has one positive and one negative eigenvalue. What is it?
+A: A saddle point
+
+### Multivariable integration, differential equations and numerical differentiation
+
+Formula: f′(x) ≈ (f(x+h) − f(x−h)) / 2h
+
+Multivariable integrals add up volume, such as total probability. Differential equations describe change by rule, as in physics and diffusion models. Numerical differentiation estimates a slope from two nearby evaluations. The central difference is handy for checking gradients, but h can be too large and also too small, since rounding error takes over.
+
+Q: Why not make h as tiny as possible in numerical differentiation?
+A: Subtracting nearly equal floats loses precision
+
+## 4. Probability theory
+
+Learn to reason about uncertainty, distributions and sampling. Where AI uses this: Token sampling, robotics uncertainty, probabilistic inference and diffusion models.
+
+Page: https://gradient-ascent.timb.dev/learn/probability-theory/
+
+### Sample spaces, events, conditional probability and Bayes' theorem
+
+Formula: P(A|B) = P(B|A) P(A) / P(B)
+
+Conditioning shrinks the world to the cases where B happened. Bayes' theorem reverses the question: from how likely the evidence is under a hypothesis, to how likely the hypothesis is given the evidence. Base rates matter: a good test for a rare condition still produces mostly false alarms.
+
+Q: A disease affects 1 in 1,000. A test catches every case and has 1% false positives. You test positive. Roughly how likely is it that you have it?
+A: About 9%
+
+### Independence and random variables
+
+Formula: P(A ∩ B) = P(A) P(B)
+
+A random variable attaches a number to each outcome. Two variables are independent when knowing one tells you nothing about the other. Independence is an assumption that makes maths tractable, and models such as naive Bayes assume it even when it is not quite true.
+
+Q: A fair coin lands heads five times running. What is the chance of heads next?
+A: 1/2
+
+### Discrete and continuous distributions, probability density functions
+
+Formula: P(a ≤ X ≤ b) = ∫ₐᵇ p(x) dx
+
+Discrete variables put probability on separate values; continuous ones spread it as a density. Density is not probability: it can exceed 1. Only the area under it over an interval is a probability, and the total area is 1.
+
+Q: Can a probability density be greater than 1 at a point?
+A: Yes, as long as the total area is 1
+
+### Expectation, variance, covariance, joint and marginal distributions
+
+Formula: Var(X) = E[X²] − E[X]²
+
+Expectation is the long-run average; variance the average squared distance from it. Covariance says whether two variables move together. A joint distribution covers combinations; summing out one variable leaves the marginal of the other.
+
+Q: You know the joint distribution p(x, y). How do you get p(x)?
+A: Sum or integrate over all y
+
+### Gaussian, Bernoulli, binomial and categorical distributions
+
+Formula: N(μ, σ²)
+
+Bernoulli is one biased coin; binomial counts heads over n flips; categorical is a loaded die, exactly what a language model outputs over its vocabulary. The Gaussian is the bell curve, set by its mean and variance, with about 68% of its mass within one standard deviation.
+
+Q: A language model predicts the next token from 50,000 options. Which distribution does it output?
+A: Categorical
+
+### Law of large numbers and central limit theorem
+
+Formula: X̄ₙ → μ,   sd(X̄ₙ) = σ/√n
+
+Averages settle down: with more samples, the mean approaches the truth. The central limit theorem adds the shape: averages of many independent draws with finite variance look Gaussian whatever the source. The error shrinks with √n, so halving it costs four times the data.
+
+Q: To make a sample mean 10 times more precise, how much more data do you need?
+A: 100 times
+
+### Monte Carlo methods, Markov chains and stochastic processes
+
+Formula: E[f(X)] ≈ (1/N) Σ f(xᵢ)
+
+Monte Carlo swaps hard integrals for averages of random samples. A Markov chain is a process whose next state depends only on the present one. Together they power MCMC, reinforcement learning and diffusion models, whose noising process is a Markov chain.
+
+Q: What defines the Markov property?
+A: The future depends only on the present state
+
+## 5. Statistics
+
+Probability models data generation; statistics uses observations to infer properties of that process. Where AI uses this: Distinguish fitting training data from generalising to unseen data. Design and evaluate experiments.
+
+Page: https://gradient-ascent.timb.dev/learn/statistics/
+
+### Descriptive statistics, correlation and covariance
+
+Formula: ρ = Cov(X,Y) / (σₓσᵧ)
+
+Mean, median and spread compress data into a few numbers, and can hide its shape, so plot it too. Correlation rescales covariance to between −1 and 1, but sees only straight-line relationships. A perfect parabola can have a correlation of zero.
+
+Q: X and Y have a correlation of 0. What can you conclude?
+A: There is no linear relationship
+
+### Statistical inference, maximum likelihood and maximum a posteriori estimation
+
+Formula: θ̂ = argmax Σ log p(xᵢ|θ)
+
+Maximum likelihood picks the parameters that make the observed data most probable. With Gaussian noise that becomes squared error; with categorical outputs, cross-entropy. MAP adds a prior belief about the parameters: a Gaussian prior on weights turns into L2 regularisation.
+
+Q: Maximum likelihood with Gaussian noise of fixed variance is the same as minimising what?
+A: Squared error
+
+### Bayesian inference, hypothesis testing and confidence intervals
+
+Formula: posterior ∝ likelihood × prior
+
+Bayesian inference returns a whole distribution over what might be true. Frequentist testing asks how surprising the data would be if nothing were going on: that is the p-value. A 95% confidence interval comes from a procedure that captures the truth 95% of the time.
+
+Q: What does p = 0.03 mean?
+A: Data this extreme is rare if the null hypothesis is true
+
+### Bias–variance trade-off and regression analysis
+
+Formula: error = bias² + variance + noise
+
+A model that is too simple is wrong in the same way every time: bias. One that is too flexible chases each dataset's noise and changes wildly: variance. Test error is the sum, so classical wisdom seeks the middle. Huge neural networks complicate this picture: test error can fall again, known as double descent.
+
+Q: Training error is tiny and test error is large. What is the classic diagnosis?
+A: High variance: overfitting
+
+### Sampling theory and non-parametric statistics
+
+Formula: resample with replacement
+
+How data was collected limits what it can tell you: a biased sample stays biased however large it grows. Non-parametric methods avoid assuming a distribution's form. The bootstrap resamples your own data with replacement to estimate how uncertain any statistic is.
+
+Q: What does the bootstrap estimate?
+A: How much a statistic varies between samples
+
+### Statistical learning theory
+
+Formula: R(h) ≤ R̂(h) + complexity(h, n)
+
+Why should performance on seen data say anything about unseen data? Learning theory bounds the gap between training error and true error, using the richness of the model class and the amount of data. The bounds assume training and test data come from the same distribution.
+
+Q: What does the generalisation gap measure?
+A: True error minus training error
+
+## 6. Algorithms and data structures
+
+Develop theoretical and numerical understanding beyond everyday application development. Where AI uses this: Efficient search, numerical computation, backpropagation and scalable AI systems.
+
+Page: https://gradient-ascent.timb.dev/learn/algorithms-and-data-structures/
+
+### Time and space complexity; Big O
+
+Formula: O(n) < O(n log n) < O(n²)
+
+Big O describes growth, ignoring constants. Standard self-attention compares every token with every other, so it costs O(n²) in sequence length: doubling the context quadruples that work. Constants still matter in practice, and memory is often the real limit.
+
+Q: Standard attention over 1,000 tokens takes 1 unit of work. Roughly how much for 4,000?
+A: 16 units
+
+### Trees, graphs, heaps, hash tables; sorting, searching and recursion
+
+Formula: heap pop: O(log n)
+
+Each structure makes one question cheap: hash tables answer lookup, heaps answer "what is smallest?", trees keep order, graphs hold relationships. Comparison sorting cannot beat O(n log n) in the worst case. Beam search keeps its best candidates with exactly this toolkit.
+
+Q: You repeatedly need the smallest item while inserting new ones. Which structure fits?
+A: Heap
+
+### BFS, DFS, Dijkstra and A*
+
+Formula: f(n) = g(n) + h(n)
+
+BFS explores in rings and finds the fewest steps; DFS dives deep. Dijkstra handles non-negative weights by expanding the cheapest known node. A* adds a heuristic guess of the remaining cost, and stays optimal as long as that guess never overestimates.
+
+Q: When is A* guaranteed to find the shortest path?
+A: When its heuristic never overestimates
+
+### Greedy algorithms, dynamic programming and randomised algorithms
+
+Formula: V(s) = maxₐ [r + V(s′)]
+
+Greedy takes the best immediate option, which is sometimes provably right. Dynamic programming solves overlapping subproblems once and reuses them. Randomised algorithms use chance to be simple and fast. Bellman equations in RL are dynamic programming.
+
+Q: What makes dynamic programming worthwhile?
+A: The same subproblems recur
+
+### Turing machines, decidability, P, NP and NP-completeness
+
+Formula: P ⊆ NP
+
+A Turing machine is a minimal model of computation. Some questions, such as whether any given program halts, no algorithm can always answer. P is what we can solve in polynomial time; NP is what we can check in polynomial time. Whether they are equal is still open.
+
+Q: What characterises a problem in NP?
+A: A proposed solution can be verified quickly
+
+### Parallel algorithms and concurrency
+
+Formula: speedup ≤ 1 / (s + (1−s)/N)
+
+Amdahl's law: the serial fraction s caps your speedup however many processors you add. Deep learning thrives because matrix multiplication is massively parallel. The bottleneck then shifts to moving data and synchronising workers.
+
+Q: 10% of a job is strictly serial. What is the maximum speedup with unlimited processors?
+A: 10×
+
+### Floating-point arithmetic, numerical precision and stability
+
+Formula: 0.1 + 0.2 ≠ 0.3
+
+Floats have limited digits, spaced further apart as numbers grow. Adding tiny to huge loses the tiny; exponentials overflow. Stable softmax subtracts the largest logit first, which changes nothing mathematically and prevents overflow in practice.
+
+Q: Why subtract the maximum logit before a softmax?
+A: To avoid overflow without changing the result
+
+### Computational graphs; forward- and reverse-mode automatic differentiation
+
+Formula: v̄ = Σ ū · ∂u/∂v
+
+Autodiff records operations as a graph and applies the chain rule exactly; it is neither symbolic nor numerical differentiation. Forward mode costs one pass per input, reverse mode one per output. A loss has millions of inputs and one output, so reverse mode wins.
+
+Q: Why does deep learning use reverse-mode autodiff?
+A: Many parameters, one scalar loss
+
+## 7. Mathematical optimisation
+
+Combine calculus and linear algebra to understand how parameters are fitted. Where AI uses this: Training high-dimensional models and understanding convergence and stability.
+
+Page: https://gradient-ascent.timb.dev/learn/mathematical-optimisation/
+
+### Objective and loss functions; convex and non-convex optimisation
+
+Formula: min L(w) over w
+
+The loss turns "good" into a number to minimise. In a convex problem every local minimum is global, so downhill always works. Neural networks are non-convex, with saddles and many minima, yet simple methods find good solutions surprisingly often.
+
+Q: What is special about convex functions?
+A: Any local minimum is a global minimum
+
+### Local and global minima; gradient descent and stochastic gradient descent
+
+Formula: w ← w − η ∇L(w)
+
+Gradient descent steps against the gradient, scaled by the learning rate η. Stochastic gradient descent estimates the gradient from a small batch: noisier, far cheaper, and the noise can help escape poor regions. Too large an η diverges; too small crawls.
+
+Q: Why use mini-batches instead of the full dataset for each step?
+A: Each step is far cheaper and still points roughly downhill
+
+### Momentum, Adam, AdamW and learning-rate scheduling
+
+Formula: v ← βv + g,   w ← w − ηv
+
+Momentum accumulates past gradients, smoothing zig-zags and rolling through small bumps. Adam also scales each parameter's step by its recent gradient size. AdamW applies weight decay separately from that scaling. Schedules usually warm the rate up, then decay it.
+
+Q: What does the W in AdamW change?
+A: Weight decay is decoupled from the adaptive scaling
+
+### Newton's method, constrained optimisation and Lagrange multipliers
+
+Formula: ∇f = λ∇g
+
+Newton's method uses curvature to jump to the bottom of a local parabola, but its Hessian is too big for large networks. Lagrange multipliers handle constraints: at the optimum, the objective's gradient lines up with the constraint's, so no permitted move helps.
+
+Q: Why is plain Newton's method rarely used on large networks?
+A: The Hessian has n² entries
+
+### Regularisation, numerical optimisation and evolutionary optimisation
+
+Formula: L(w) + λ‖w‖²
+
+Regularisation trades training fit for simplicity: L2 shrinks weights, L1 pushes some to exactly zero. When gradients are missing, evolutionary methods mutate and select candidates instead. They are flexible but need many more evaluations.
+
+Q: Which penalty tends to drive some weights to exactly zero?
+A: L1
+
+## 8. Information theory
+
+Study how information is quantified, transmitted and compressed. Where AI uses this: Cross-entropy is widely used in classification and language modelling. Entropy measures uncertainty; KL divergence compares distributions.
+
+Page: https://gradient-ascent.timb.dev/learn/information-theory/
+
+### Information content, Shannon entropy and conditional entropy
+
+Formula: H(X) = −Σₓ p(x) log p(x)
+
+Rare events carry more information: an event of probability p carries −log₂ p bits. Entropy is the average surprise. It peaks when all outcomes are equally likely and is zero when the result is certain. Conditional entropy is what uncertainty remains once you know something else.
+
+Q: What is the entropy of a fair coin flip?
+A: 1 bit
+
+### Cross-entropy and mutual information
+
+Formula: H(p,q) = −Σₓ p(x) log q(x)
+
+Cross-entropy is your average surprise when reality follows p and you believed q. Language models are trained to minimise it: put high probability on the token that came next. Mutual information measures how much knowing one variable reduces uncertainty about another.
+
+Q: A model gave the correct token a probability of 1/8. What is its loss in bits?
+A: 3
+
+### KL divergence
+
+Formula: KL(p‖q) = H(p,q) − H(p)
+
+KL divergence is the extra surprise from using q when the truth is p. It is never negative, and is zero only when the two match. It is not a distance: KL(p‖q) and KL(q‖p) differ, and choosing the direction changes what a model learns.
+
+Q: Why is KL divergence not a true distance?
+A: It is not symmetric
+
+### Data compression, minimum description length and rate–distortion theory
+
+Formula: min L(model) + L(data | model)
+
+Entropy is the floor for lossless compression, so better prediction is better compression. Minimum description length prefers the model that makes model plus data shortest. Rate–distortion asks how few bits suffice if some error is acceptable, much like a bottleneck in an autoencoder.
+
+Q: How does a language model relate to compression?
+A: Better prediction means fewer bits per token
+
+## 9. Classical AI
+
+AI includes reasoning and planning systems that do not necessarily learn from data. Where AI uses this: Scheduling, game AI, theorem proving and hybrid reasoning systems.
+
+Page: https://gradient-ascent.timb.dev/learn/classical-ai/
+
+### State-space search, heuristic search and A*
+
+Formula: states, actions, goal test
+
+Classical AI often frames a problem as states joined by actions, with a goal to reach. The space is usually too large to list, so heuristics steer the search. Modern systems still combine learned guidance with explicit search, as AlphaGo did.
+
+Q: What role does a heuristic play in search?
+A: It estimates how promising a state is
+
+### Minimax and alpha–beta pruning
+
+Formula: max over my moves of min over yours
+
+In a two-player zero-sum game, assume your opponent replies as well as possible, and choose the move whose worst case is best. Alpha–beta skips branches that cannot affect the answer. With good move ordering it can search about twice as deep for the same effort.
+
+Q: How does alpha–beta pruning change the minimax result?
+A: Not at all; it only skips useless work
+
+### Constraint satisfaction
+
+Formula: variables, domains, constraints
+
+Sudoku, timetabling and map colouring share a form: assign values to variables without breaking constraints. Solvers propagate consequences, choose the most constrained variable next, and backtrack from dead ends.
+
+Q: Which variable should a solver usually fill next?
+A: The one with the fewest legal values left
+
+### Propositional and first-order logic
+
+Formula: ∀x (Human(x) ⇒ Mortal(x))
+
+Propositional logic joins whole statements with and, or, not. First-order logic adds objects, relations and quantifiers, so one sentence can speak about every object. More expressive power makes automated reasoning harder.
+
+Q: What does first-order logic add to propositional logic?
+A: Objects and quantifiers
+
+### Knowledge representation, expert systems and automated reasoning
+
+Formula: IF symptom THEN cause
+
+Expert systems encode specialist knowledge as rules, with an inference engine to chain them. They explain their reasoning clearly, but are costly to maintain and brittle outside their rules: a main reason learning from data took over.
+
+Q: What was a central weakness of expert systems?
+A: Rules were costly to maintain and brittle
+
+### Bayesian networks and probabilistic graphical models
+
+Formula: p(x) = Πᵢ p(xᵢ | parents(xᵢ))
+
+A Bayesian network draws dependencies as arrows, factoring a giant joint distribution into small local tables. Missing arrows encode independence. Given evidence, inference updates belief everywhere else in the graph.
+
+Q: What does a Bayesian network's structure buy you?
+A: A compact factorisation of the joint distribution
+
+### Automated planning, fuzzy logic, genetic algorithms and swarm intelligence
+
+Formula: select → cross → mutate
+
+Planners find action sequences from preconditions and effects. Fuzzy logic allows degrees of truth. Genetic algorithms breed candidate solutions, and swarm methods let many simple agents share what they find. Neither of the last two needs gradients.
+
+Q: When is a genetic algorithm a reasonable choice?
+A: When you can score solutions but have no useful gradient
+
+## 10. Classical machine learning
+
+Learn simpler models before deep neural networks. Where AI uses this: Supervised, unsupervised, semi-supervised and self-supervised learning, feature engineering, cross-validation, overfitting, underfitting and evaluation metrics.
+
+Page: https://gradient-ascent.timb.dev/learn/classical-machine-learning/
+
+### Linear and logistic regression; K-nearest neighbours; naive Bayes
+
+Formula: p = σ(w·x + b)
+
+Linear regression fits a hyperplane; logistic regression passes it through a sigmoid to get a probability. KNN stores the data and asks the neighbours. Naive Bayes assumes features are independent given the class, which is rarely true yet often works.
+
+Q: What shape is logistic regression's decision boundary in the original features?
+A: A flat hyperplane
+
+### Decision trees, random forests and gradient boosting
+
+Formula: F ← F + η · tree(residuals)
+
+A tree asks a series of yes/no questions. A forest averages many trees grown on resampled data, cutting variance. Boosting adds trees one after another, each correcting what came before. On tabular data, boosted trees remain hard to beat.
+
+Q: What is the key difference between a random forest and boosting?
+A: Forests average independent trees; boosting corrects sequentially
+
+### Support vector machines
+
+Formula: max margin 2/‖w‖
+
+An SVM picks the separating boundary with the widest margin. Only the closest points, the support vectors, determine it. The kernel trick computes inner products in a richer space without ever visiting it, producing curved boundaries.
+
+Q: You delete training points far from the margin and refit an SVM. What happens?
+A: The boundary stays the same
+
+### K-means, DBSCAN and principal component analysis (PCA)
+
+Formula: assign → average → repeat
+
+K-means alternates between assigning points to the nearest centre and moving centres to their mean; you choose k and the start matters. DBSCAN grows clusters from density and marks outliers. PCA finds the directions of greatest variance.
+
+Q: Which method finds clusters of arbitrary shape and labels outliers?
+A: DBSCAN
+
+### Gaussian mixture models and expectation maximisation
+
+Formula: p(x) = Σₖ πₖ N(x; μₖ, Σₖ)
+
+A mixture model says data came from several overlapping Gaussians. EM alternates: estimate each point's soft membership, then refit the Gaussians with those weights. Likelihood never decreases, though you may reach only a local optimum. K-means is its hard-edged cousin.
+
+Q: What happens in the E-step?
+A: Points get soft membership probabilities
+
+### Hidden Markov models and Gaussian processes
+
+Formula: f ∼ GP(m, k)
+
+An HMM has hidden states that evolve as a Markov chain and emit what you see; it once powered speech recognition. A Gaussian process is a distribution over functions that gives uncertainty with each prediction. Exact inference costs O(n³) in the number of points.
+
+Q: What does a Gaussian process give besides a prediction?
+A: An uncertainty at each point
+
+### Recommender systems and anomaly detection
+
+Formula: R ≈ U Vᵀ
+
+Recommenders often factor a sparse ratings matrix into user and item vectors, whose dot product predicts taste. Anomaly detection models what is normal and flags the unlikely. With rare anomalies, accuracy is useless: check precision and recall.
+
+Q: 1% of transactions are fraudulent. A model that always says "fine" is 99% accurate. What is its recall on fraud?
+A: 0%
+
+## 11. Foundations of neural networks
+
+A neural network combines parameterised transformations and nonlinear activation functions: h = σ(Wx + b). Where AI uses this: Implement and train a small neural network without framework-provided automatic differentiation.
+
+Page: https://gradient-ascent.timb.dev/learn/foundations-of-neural-networks/
+
+### Perceptrons, weights, biases, activation functions and multilayer perceptrons
+
+Formula: h = σ(Wx + b)
+
+A neuron takes a weighted sum, adds a bias and applies a nonlinearity. Without the nonlinearity, stacked layers collapse into one linear map. With it, even one wide hidden layer can approximate any continuous function on a bounded region.
+
+Q: You remove every activation function from a 50-layer network. What is left?
+A: A single linear (affine) map
+
+### Forward propagation, computational graphs, backpropagation and automatic differentiation
+
+Formula: δˡ = (Wˡ⁺¹)ᵀ δˡ⁺¹ ⊙ σ′(zˡ)
+
+The forward pass computes outputs and caches intermediate values. The backward pass sends the loss gradient from the last layer to the first, reusing those values. One backward pass yields every gradient for only a small multiple of the forward cost.
+
+Q: Why does training use much more memory than inference?
+A: Activations are kept for the backward pass
+
+### Weight initialisation; vanishing and exploding gradients
+
+Formula: Var(w) ≈ 1/n (Xavier), 2/n (He)
+
+Gradients pass through a product of many layers, so factors under 1 vanish and factors over 1 explode. Careful initialisation keeps signal size steady. If all weights start equal, neurons in a layer stay identical and never specialise.
+
+Q: What goes wrong if every weight starts at the same value?
+A: Neurons in a layer learn identical features
+
+### Batch and layer normalisation, dropout and residual connections
+
+Formula: y = x + F(x)
+
+Normalisation rescales activations: across the batch, or across features for each example, as transformers do. Dropout randomly silences units while training. A residual connection adds the input back, giving gradients a direct path and making very deep networks trainable.
+
+Q: Why do residual connections help deep networks train?
+A: Gradients can flow through the identity path
+
+### Embeddings and representation learning
+
+Formula: token id → vector ∈ ℝᵈ
+
+An embedding turns a discrete symbol into a learned vector, so similar things land close together. More broadly, layers learn useful representations rather than being handed features. Classic word vectors even captured some analogies as directions.
+
+Q: What is an embedding layer, in computational terms?
+A: A learned lookup table of vectors
+
+### Loss functions, batches and epochs
+
+Formula: steps/epoch = dataset / batch
+
+The loss should match the output: squared error for quantities, cross-entropy for classes. A batch is the examples used for one update; an epoch is one pass through the data. Batch size changes gradient noise, memory use and the learning rate that works.
+
+Q: 10,000 examples with a batch size of 100: how many updates in 3 epochs?
+A: 300
+
+### Transfer learning and fine-tuning
+
+Formula: pretrain → adapt
+
+Features learned on a large general task often help on a small specific one. You can freeze the backbone and train a new head, or gently update everything. LoRA trains small low-rank additions instead, leaving the original weights untouched.
+
+Q: You have 500 labelled images. What is usually the best start?
+A: Fine-tune a pretrained model
+
+## 12. Neural network architectures
+
+Each family builds in a different assumption about the shape of its data. Where AI uses this: Convolution for space, recurrence for sequence, attention for relationships, message passing for graphs.
+
+Page: https://gradient-ascent.timb.dev/learn/neural-network-architectures/
+
+### CNNs
+
+Formula: (x ∗ k)[i,j] = Σ x[i+m, j+n] k[m,n]
+
+A convolution slides one small kernel across the whole image, so a pattern is detected wherever it appears, with few weights. Pooling or striding shrinks the map while widening each unit's view. Deeper layers combine edges into textures, parts and objects.
+
+Q: What does weight sharing give a convolution?
+A: The same detector works at every position
+
+### RNNs, LSTMs, GRUs
+
+Formula: hₜ = f(hₜ₋₁, xₜ)
+
+A recurrent network reads step by step, carrying a hidden state as memory. Plain RNNs forget because gradients vanish through time; LSTMs and GRUs add gates that decide what to keep. Their steps depend on each other, which limits parallel training.
+
+Q: What do an LSTM's gates control?
+A: What to keep, write and reveal
+
+### Transformers
+
+Formula: softmax(QKᵀ/√d) V
+
+Each token emits a query, key and value. Queries match keys, and the resulting weights mix the values, so any token can read from any other in one step. Attention alone ignores order, so positions are added. Encoder–decoder models read one sequence and write another; GPT-style models are decoder-only.
+
+Q: Why do transformers need positional information?
+A: Attention itself ignores token order
+
+### Graph neural networks
+
+Formula: hᵥ ← φ(hᵥ, ⊕ᵤ ψ(hᵤ))
+
+Nodes pass messages to neighbours, combine them in an order-independent way and update. After k rounds a node knows about its k-hop neighbourhood. Too many rounds can make all nodes look alike: over-smoothing. Molecules and social networks fit naturally.
+
+Q: After 3 rounds of message passing, what can a node know about?
+A: Nodes up to 3 edges away
+
+### Autoencoders
+
+Formula: x → z → x̂
+
+An encoder squeezes the input through a bottleneck and a decoder rebuilds it. To succeed, the narrow code must hold what matters. The latent space can then serve for compression, denoising or as the working space of a generator.
+
+Q: Why have a bottleneck at all?
+A: To stop the network simply copying its input
+
+### State-space models
+
+Formula: hₜ = A hₜ₋₁ + B xₜ
+
+State-space models carry a compact state through time by linear dynamics, derived from continuous systems and then discretised. Selective models such as Mamba make the update depend on the input. Cost grows linearly with length, against attention's quadratic.
+
+Q: What is the main appeal of state-space models on long sequences?
+A: Cost grows linearly with length
+
+### Further families: mixture-of-experts, energy-based models, capsule networks, spiking networks and neural ordinary differential equations
+
+Formula: dh/dt = f(h, t)
+
+Mixture-of-experts routes each token to a few specialists, so parameters grow faster than compute. Energy-based models score configurations. Capsules group neurons to represent pose. Spiking networks communicate in pulses. Neural ODEs treat depth as continuous time.
+
+Q: In a mixture-of-experts model, what happens to a given token?
+A: Only a few experts process it
+
+## 13. Generative AI
+
+Learn how models represent distributions and generate new samples. Where AI uses this: Data becomes progressively noisier until only noise is left. A learned reverse process generates samples from noise.
+
+Page: https://gradient-ascent.timb.dev/learn/generative-ai/
+
+### Autoregressive models
+
+Formula: p(x) = Πₜ p(xₜ | x₍<t₎)
+
+Generate one piece at a time, each conditioned on everything so far. The likelihood is exact and training is simple, which is why most large language models work this way. Sampling is sequential, though, and early mistakes persist.
+
+Q: What is the main drawback of autoregressive sampling?
+A: Outputs are produced one step at a time
+
+### Variational autoencoders
+
+Formula: E[log p(x|z)] − KL(q(z|x)‖p(z))
+
+A VAE encodes each input as a distribution, not a point, and pulls those distributions towards a simple prior. That makes the latent space smooth enough to sample. Training maximises the ELBO, a lower bound on likelihood: rebuild well, stay near the prior.
+
+Q: What does the KL term in a VAE do?
+A: Keeps the latent codes close to the prior
+
+### GANs
+
+Formula: min_G max_D V(D, G)
+
+A generator forges samples while a discriminator learns to spot fakes; each improves the other. Results can be sharp and sampling is fast, but training is delicate. In mode collapse, the generator produces only a few kinds of convincing output.
+
+Q: What is mode collapse?
+A: The generator covers only part of the data's variety
+
+### Diffusion models
+
+Formula: xₜ = √ᾱₜ x₀ + √(1−ᾱₜ) ε
+
+Take data, add noise step by step until nothing is left, and train a network to undo it, often by predicting the noise. To generate, start from noise and denoise repeatedly. Training is stable and quality is high; many sampling steps are the price.
+
+Q: What does a typical diffusion network learn to predict?
+A: The noise that was added
+
+### Normalising flows
+
+Formula: log p(x) = log p(z) + log |det ∂z/∂x|
+
+A flow warps a simple distribution into a complex one through invertible steps. The Jacobian determinant tracks how volume stretches, so likelihood is exact. Every layer must be invertible with a cheap determinant, which restricts the architecture.
+
+Q: What constraint must every layer of a normalising flow meet?
+A: It must be invertible
+
+### Flow matching
+
+Formula: dx/dt = vθ(x, t)
+
+Learn a velocity field that carries noise to data, like a current moving particles. Training is plain regression: sample a noise–data pair, take a point on the path between them, and predict its velocity. Straighter learned paths need fewer sampling steps.
+
+Q: What does a flow-matching network output?
+A: A velocity at each point and time
+
+### Energy-based models
+
+Formula: p(x) = e^{−E(x)} / Z
+
+Assign low energy to plausible configurations and high energy to implausible ones. Any network can be the energy, which is wonderfully flexible. The catch is Z, the sum over every configuration, which is usually intractable, so training needs tricks such as sampling.
+
+Q: Why are energy-based models hard to train by maximum likelihood?
+A: The normalising constant Z is intractable
+
+## 14. Language, vision, audio and multimodal AI
+
+One toolkit, many senses: text, images, sound, motion, space and science. Where AI uses this: Extra groundwork: Fourier analysis, signal processing, geometry and differential equations.
+
+Page: https://gradient-ascent.timb.dev/learn/language-vision-audio-and-multimodal-ai/
+
+### Natural language
+
+Formula: text → tokens → vectors
+
+Text is split into subword tokens, embedded and processed in context, so "bank" by a river differs from "bank" with a vault. Predicting the next token at scale teaches grammar, facts and some reasoning. Tokenisation quirks explain why models can stumble at counting letters.
+
+Q: Why can a language model struggle to count the letters in a word?
+A: It sees subword tokens, not letters
+
+### Computer vision
+
+Formula: image → patches → tokens
+
+Classification says what, detection says where, segmentation labels each pixel, and depth estimation recovers distance. Vision transformers cut an image into patches and treat them as tokens; with fewer built-in assumptions than CNNs, they typically want more data.
+
+Q: What does semantic segmentation output?
+A: A class label for each pixel
+
+### Audio and speech
+
+Formula: X(f) = ∫ x(t) e^{−2πift} dt
+
+Sound is pressure over time. A Fourier transform reveals which frequencies it contains; sliding that along time gives a spectrogram, a picture of sound. Recognition turns it into text, synthesis reverses that, and codecs turn audio into discrete tokens for language-model-style training.
+
+Q: What do the two axes of a spectrogram show?
+A: Time and frequency
+
+### Video
+
+Formula: frames × height × width
+
+Video adds time to images. Models must track motion and keep objects consistent between frames. The data is enormous, so they compress it into a latent space and attend over space-time patches.
+
+Q: What extra demand does video generation add over images?
+A: Consistency across time
+
+### Multimodal AI
+
+Formula: sim(image, text) = u·v
+
+Separate encoders can map images and text into one shared space, trained so matching pairs sit close: contrastive learning, as in CLIP. Cross-attention instead lets one modality query another directly. Alignment is what lets you search photos with words.
+
+Q: How does CLIP-style contrastive training work?
+A: Pull matching pairs together, push others apart
+
+### 3D AI
+
+Formula: (x, y, z, θ, φ) → (colour, density)
+
+Point clouds store raw 3D samples. A NeRF trains a network to give colour and density at any point and direction, then renders by marching along rays. Gaussian splatting uses millions of soft blobs instead, and renders in real time.
+
+Q: What advantage does Gaussian splatting have over a classic NeRF?
+A: Much faster rendering
+
+### Scientific AI
+
+Formula: loss = data + physics residual
+
+Models predict protein structures, propose molecules and speed up simulations. Physics-informed networks add the governing equation to the loss, so solutions must respect it. Predictions still need experiments: a plausible molecule may not work.
+
+Q: How do physics-informed networks use known equations?
+A: They penalise violations in the loss
+
+### Time series
+
+Formula: x̂ₜ₊₁ = f(xₜ, xₜ₋₁, …)
+
+Forecasting relies on trend, seasonality and long dependencies. Split data by time, never at random, or the future leaks into training. Always compare with a naive baseline, such as "same as last week", which is often embarrassingly strong.
+
+Q: How should you split a time series for evaluation?
+A: Train on the past, test on the future
+
+## 15. Reinforcement learning
+
+An agent acts in an environment, receives observations and rewards, and learns a policy to maximise expected cumulative reward. Where AI uses this: Game-playing systems, autonomous robots and reasoning-model training.
+
+Page: https://gradient-ascent.timb.dev/learn/reinforcement-learning/
+
+### Multi-armed bandits; Markov decision processes
+
+Formula: (S, A, P, R, γ)
+
+A bandit is the simplest RL problem: several slot machines, unknown payouts, and a choice between exploring and exploiting. A Markov decision process adds states, so an action also shapes what happens next.
+
+Q: What is the core dilemma of a bandit?
+A: Exploration versus exploitation
+
+### States, actions, rewards, policies and value functions
+
+Formula: Vπ(s) = E[Σ γᵗ rₜ | s]
+
+A policy chooses actions; a value function predicts the discounted reward that follows. The discount γ sets how far ahead the agent cares. Rewards define the goal, and agents exploit badly specified ones with enthusiasm.
+
+Q: What does γ = 0 make an agent do?
+A: Care only about the immediate reward
+
+### Bellman equations and dynamic programming
+
+Formula: V(s) = maxₐ E[r + γV(s′)]
+
+The value of a state is the best immediate reward plus the discounted value of where you land. This self-consistency turns long-term planning into local updates. With a known model, value iteration applies it repeatedly until nothing changes.
+
+Q: What must you know to run value iteration directly?
+A: The transition and reward model
+
+### Monte Carlo learning and temporal difference learning
+
+Formula: V(s) ← V(s) + α[r + γV(s′) − V(s)]
+
+Monte Carlo waits until the episode ends and uses the true return: unbiased, but noisy. TD updates at once from its own next estimate, called bootstrapping: less noisy, but biased at first. TD can learn from unfinished episodes.
+
+Q: What is the TD error?
+A: The gap between a new estimate and the old value
+
+### Q-learning and deep Q-networks
+
+Formula: Q(s,a) ← Q + α[r + γ max Q(s′,·) − Q]
+
+Q-learning scores each action in each state, and learns about the best policy while following an exploratory one: off-policy. DQN replaces the table with a network, stabilised by replaying old experience and by a slowly updated target network.
+
+Q: Why does DQN use a replay buffer?
+A: To break correlation between consecutive samples
+
+### Policy gradients, actor–critic methods and PPO
+
+Formula: ∇J = E[∇ log π(a|s) · A(s,a)]
+
+Policy gradients adjust the policy directly: make actions that beat expectations more likely. A critic estimates that expectation, reducing noise. PPO clips each update so the policy cannot lurch too far, which makes it dependable and popular.
+
+Q: What does PPO's clipping prevent?
+A: Overly large policy updates
+
+### Model-based, offline and multi-agent reinforcement learning
+
+Formula: learn p(s′|s,a), then plan
+
+Model-based agents learn how the world responds and plan inside that model, needing fewer real interactions. Offline RL learns from a fixed log, and must distrust actions it never saw. With multiple agents, everyone's learning keeps changing the environment.
+
+Q: What is the special danger in offline RL?
+A: Overvaluing actions absent from the data
+
+### Imitation learning and inverse reinforcement learning
+
+Formula: demos → policy, or demos → reward
+
+Behavioural cloning copies an expert through supervised learning, but small errors lead to unfamiliar states, where errors compound. Inverse RL instead infers which reward the expert was pursuing, then optimises it.
+
+Q: Why does simple behavioural cloning drift off course?
+A: Small errors lead to states the expert never showed
+
+### Reward modelling and reinforcement learning from human feedback
+
+Formula: preferences → reward model → policy
+
+People compare outputs, a reward model learns their preferences, and the policy is optimised against it, kept close to the original model. Push too hard and the policy exploits flaws in the reward model: reward hacking. Reasoning models are also trained with automatically checked answers.
+
+Q: In RLHF, why penalise distance from the original model?
+A: To limit exploiting flaws in the reward model
+
+## 16. Robotics, control and world models
+
+Physical agents must handle continuous dynamics, uncertainty and changing environments. Where AI uses this: Predict the effects of actions and control systems under real-world constraints.
+
+Page: https://gradient-ascent.timb.dev/learn/robotics-control-and-world-models/
+
+### Classical mechanics, kinematics, dynamics and coordinate transformations
+
+Formula: x = l₁cos θ₁ + l₂cos(θ₁+θ₂)
+
+Kinematics describes motion; dynamics adds the forces that cause it. Forward kinematics turns joint angles into a hand position. The inverse problem may have many solutions or none. Robots constantly convert between camera, body and world frames.
+
+Q: What does inverse kinematics compute?
+A: Joint angles for a desired hand position
+
+### Control theory, feedback loops and PID controllers
+
+Formula: u = Kₚe + Kᵢ∫e dt + K_d de/dt
+
+Feedback measures the error and corrects it. P reacts to the present error, I removes lingering offsets, and D anticipates by reacting to the rate of change. Too much P oscillates; too much I overshoots; D amplifies sensor noise.
+
+Q: A drone hovers steadily but slightly below its target. Which term fixes that?
+A: Integral
+
+### Optimal control and model predictive control
+
+Formula: min Σ xᵀQx + uᵀRu
+
+Optimal control finds actions that minimise a cost over time. LQR solves the linear, quadratic case exactly. MPC plans over a short horizon, takes only the first action, then replans, which handles constraints and surprises well.
+
+Q: After planning ten steps, what does MPC do?
+A: Executes the first action and replans
+
+### Kalman and particle filters; sensor fusion
+
+Formula: x̂ ← x̂ + K(z − Hx̂)
+
+A filter predicts, then corrects with a measurement, trusting each according to its uncertainty. The Kalman filter is optimal for linear systems with Gaussian noise. Particle filters use many weighted guesses and handle messy, multi-peaked beliefs.
+
+Q: If a sensor becomes very noisy, what happens to the Kalman gain?
+A: It falls, so predictions are trusted more
+
+### Localisation and mapping (SLAM), motion planning
+
+Formula: p(pose, map | sensors)
+
+To map you must know where you are; to know where you are you need a map. SLAM estimates both together, and corrects accumulated drift when it recognises a place: loop closure. Planners such as RRT* then find a collision-free path.
+
+Q: What does loop closure do in SLAM?
+A: Corrects drift on revisiting a known place
+
+### Sim-to-real transfer, world models and embodied AI
+
+Formula: zₜ₊₁ = f(zₜ, aₜ)
+
+Simulation is cheap and safe but never exact. Domain randomisation varies friction, lighting and mass so reality looks like one more variation. World models learn to predict the outcome of actions, letting an agent practise in imagination.
+
+Q: What is the aim of domain randomisation?
+A: Make reality resemble another training variation
+
+## 17. Computer architecture and AI systems
+
+Understand the layers beneath a model: framework, compiler and runtime, compute kernels, hardware programming, physical hardware. Where AI uses this: Your software experience helps here. Learn Python, NumPy, PyTorch and JAX for experiments, and lower-level tooling for performance work.
+
+Page: https://gradient-ascent.timb.dev/learn/computer-architecture-and-ai-systems/
+
+### CPU and GPU architecture, memory hierarchies, SIMD and SIMT
+
+Formula: registers → cache → HBM → RAM → disk
+
+CPUs make a few threads fast; GPUs run thousands at once. SIMD applies one instruction to many values; SIMT does so with threads that may branch, at a cost. Often the arithmetic is quick and the wait for memory is what limits you.
+
+Q: A GPU's compute units sit idle waiting for data. What is the workload?
+A: Memory-bound
+
+### Floating-point formats, mixed precision and tensor cores
+
+Formula: float32 → bfloat16 → int8 → int4
+
+Fewer bits mean less memory and faster maths. bfloat16 keeps float32's range but fewer digits, so it trains well; float16 has a narrow range and may need loss scaling. Mixed precision keeps sensitive sums in higher precision.
+
+Q: Why is bfloat16 popular for training?
+A: It has the same exponent range as float32
+
+### GPU programming, CUDA, BLAS and tensor operations
+
+Formula: C = αAB + βC
+
+Most deep learning reduces to matrix multiplication, handled by tuned BLAS-style libraries. CUDA exposes the GPU: kernels run over a grid of threads. Good code keeps the device fed, batches small operations and avoids needless copies between host and device.
+
+Q: Which operation dominates the compute of most neural networks?
+A: Matrix multiplication
+
+### Kernel fusion, ML compilers and runtimes (XLA, Triton)
+
+Formula: y = relu(x·w + b) in one pass
+
+Run separately, each small operation reads from memory and writes back. Fusion merges them so intermediate values stay in fast registers. XLA compiles whole graphs; Triton lets you write fast GPU kernels in Python-like code.
+
+Q: What does kernel fusion mainly save?
+A: Trips to memory between operations
+
+### Distributed computing, data and model parallelism, sharding
+
+Formula: all-reduce(gradients)
+
+Data parallelism copies the model and splits the batch, then averages gradients. Tensor parallelism splits individual matrices; pipeline parallelism splits layers into stages. Each trades memory against communication, and large runs combine them.
+
+Q: A single layer's matrix is too large for one GPU. What helps directly?
+A: Tensor parallelism
+
+### Quantisation, pruning and distillation
+
+Formula: q = round(x / scale)
+
+Quantisation stores weights in fewer bits; pruning removes the least useful; distillation trains a small model to imitate a large one's outputs. All shrink cost, all can lose quality, so measure on your own task.
+
+Q: In distillation, what does the student learn from?
+A: The teacher's output distributions
+
+### Inference optimisation and KV caching
+
+Formula: memory ≈ 2 · layers · heads · dim · tokens
+
+When generating text, past tokens' keys and values do not change, so cache them instead of recomputing them at each step. The cache grows with context and batch size and often limits both. Batching raises throughput; speculative decoding cuts waiting.
+
+Q: What does a KV cache trade?
+A: More memory for less recomputation
+
+## 18. Advanced mathematics and theoretical AI
+
+Specialisation topics, not prerequisites for every AI project. Where AI uses this: Choose the ones your research questions call for.
+
+Page: https://gradient-ascent.timb.dev/learn/advanced-mathematics-and-theoretical-ai/
+
+### Real analysis and measure theory
+
+Formula: P(A) = ∫_A dP
+
+Real analysis makes limits and convergence rigorous. Measure theory generalises length and volume, giving probability a foundation that covers discrete, continuous and stranger cases at once. "Almost surely" means with probability 1, though exceptions may exist.
+
+Q: A dart lands uniformly on [0, 1]. What is the probability that it hits exactly 0.5?
+A: 0, though it is possible
+
+### Functional analysis
+
+Formula: f(x) = ⟨f, k(x,·)⟩
+
+Treat whole functions as points in an infinite-dimensional space, with lengths, angles and operators. Kernel methods live here: in a reproducing kernel Hilbert space, evaluating a function is an inner product.
+
+Q: What are the "vectors" in a function space?
+A: Functions
+
+### Differential geometry
+
+Formula: ds² = gᵢⱼ dxⁱ dxʲ
+
+Curved spaces look flat up close. The metric defines local length, and geodesics are the locally shortest paths. The manifold hypothesis says real data lies near a low-dimensional surface within its huge raw space.
+
+Q: What does the manifold hypothesis claim?
+A: Real data lies near a low-dimensional surface
+
+### Numerical analysis
+
+Formula: error ≈ κ(A) · ε
+
+It studies how algorithms behave with finite precision. A problem is ill-conditioned if small input changes cause large output changes; an algorithm is unstable if it adds its own error. The condition number tells you how many digits to expect to lose.
+
+Q: What does a large condition number warn you about?
+A: Small input errors become large output errors
+
+### Stochastic calculus
+
+Formula: dx = f(x,t)dt + g(t)dW
+
+Calculus for paths driven by noise. Brownian motion is continuous yet nowhere differentiable, so new rules such as Itô's lemma are needed. A diffusion model's noising process is such an equation, and it can be reversed if you know the score, ∇ log p.
+
+Q: What is needed to reverse a diffusion process in time?
+A: The score, ∇ log p(x)
+
+### Optimal transport
+
+Formula: W(p,q) = min Σ cost × mass moved
+
+What is the cheapest way to reshape one pile of earth into another? That cost, the Wasserstein distance, stays informative even when distributions do not overlap, where KL becomes infinite. It has influenced GANs and flow-based models.
+
+Q: Two distributions do not overlap at all. Why might you prefer Wasserstein to KL?
+A: It still says how far apart they are
+
+### Dynamical systems
+
+Formula: ẋ = f(x)
+
+The study of how states evolve: fixed points, cycles, stability and chaos. Training is itself a dynamical system in weight space. For gradient descent on a quadratic of curvature λ, steps are stable only while η < 2/λ.
+
+Q: What characterises chaos?
+A: Tiny differences in start grow rapidly
+
+### Game theory and statistical mechanics
+
+Formula: p ∝ e^{−E/T}
+
+Game theory studies agents whose best action depends on others; at a Nash equilibrium nobody gains by changing alone. Statistical mechanics links many small parts to large-scale behaviour. Softmax is its Boltzmann distribution, temperature included.
+
+Q: What defines a Nash equilibrium?
+A: No player gains by changing strategy alone
+
+### PAC learning and VC dimension
+
+Formula: n ≳ (d + log 1/δ) / ε
+
+PAC asks how much data makes you probably (1−δ) approximately (within ε) correct. VC dimension measures a class's richness: the largest set of points it can label in every possible way. Straight lines in the plane manage 3 points, not 4.
+
+Q: What is the VC dimension of lines in the plane?
+A: 3
+
+### Causal inference
+
+Formula: P(Y | do(X)) ≠ P(Y | X)
+
+Seeing is not doing. Conditioning filters observed cases; an intervention changes the world. Confounders create association without causation. Randomised trials break those links, and causal graphs show when observational data can suffice.
+
+Q: Why does randomising treatment support causal claims?
+A: It breaks links between treatment and confounders
+
+### Algorithmic information theory
+
+Formula: K(x) = length of shortest program for x
+
+Kolmogorov complexity is the length of the shortest program that prints a string. A million digits of π look random but have a short program. K cannot be computed in general, yet it formalises Occam's razor and inspired ideal, uncomputable theories of induction.
+
+Q: Which string has low Kolmogorov complexity?
+A: The first million digits of π
+
+## 19. Understanding intelligence itself
+
+Many questions remain open even among leading researchers. Where AI uses this: Comprehensive understanding does not imply that the field has solved intelligence.
+
+Page: https://gradient-ascent.timb.dev/learn/understanding-intelligence-itself/
+
+### Neuroscience: biological neurons, synaptic plasticity, learning and memory
+
+Formula: Δw ∝ pre × post
+
+Biological neurons fire discrete spikes, and synapses strengthen or weaken with activity: "cells that fire together wire together". Brains inspired neural networks, but they differ greatly. There is no clear evidence that brains run backpropagation as we code it.
+
+Q: What is Hebbian learning?
+A: Connections strengthen when neurons are active together
+
+### Cognitive science: perception, attention, reasoning, abstraction and compositional generalisation
+
+Formula: known parts → new combinations
+
+People learn from few examples and recombine ideas freely: learn what "dax" means and you understand "dax twice". Machine attention shares a name with human attention, but is a different mechanism. Tests of composition remain a useful stress test for models.
+
+Q: What is compositional generalisation?
+A: Understanding new combinations of known parts
+
+### Symbolic versus connectionist reasoning; hierarchical representations
+
+Formula: rules + learned patterns
+
+Symbolic systems manipulate explicit rules: precise and inspectable, but brittle. Connectionist ones learn distributed patterns: flexible, but opaque. Hybrids combine them, for example a neural network proposing steps that a proof checker verifies.
+
+Q: A network suggests proof steps and a formal checker verifies them. What is this?
+A: A neuro-symbolic hybrid
+
+### Meta-learning, continual learning and catastrophic forgetting
+
+Formula: L_new + λ · (stay near what mattered)
+
+Meta-learning learns how to learn, adapting quickly to new tasks. Continual learning takes tasks in sequence, where networks tend to overwrite old skills: catastrophic forgetting. Remedies include replaying old data and protecting important weights.
+
+Q: Which remedy directly addresses catastrophic forgetting?
+A: Replaying examples from earlier tasks
+
+### Mechanistic interpretability, emergent behaviour, alignment and safety
+
+Formula: activations → features → circuits
+
+Interpretability tries to reverse-engineer networks into understandable features and circuits. One obstacle is superposition: more features than neurons, so each neuron means several things. Alignment asks how to make capable systems reliably pursue what we intend.
+
+Q: Why is a single neuron often hard to interpret?
+A: It can take part in many unrelated features
+
+### Theories of artificial general intelligence
+
+Formula: (no settled equation)
+
+There is no agreed definition of general intelligence, let alone a theory of building it. Proposals range from scaling current methods, to world models and embodiment, to formal ideals of universal agents. Treat confident claims with care and ask what evidence would change your mind.
+
+Q: What is the state of theory on general intelligence?
+A: Competing proposals, no consensus

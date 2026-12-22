@@ -1,0 +1,12 @@
+{
+  "name": "gradient-ascent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 3D game for learning AI: 19 labs and 133 lessons, from school maths to open research",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --directory site",
+    "build": "node tools/build-pages.js",
+    "test": "node test/all.js"
+  }
+}

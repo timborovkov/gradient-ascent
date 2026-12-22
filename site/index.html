@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gradient Ascent: learn AI in a 3D game, from maths to research</title>
+<meta name="description" content="Learn AI by climbing a 3D mountain: 19 islands from school maths to open research, with 19 interactive labs, 133 short lessons and seven bosses. Free, no account.">
+<link rel="canonical" href="https://gradient-ascent.timb.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gradient Ascent"><meta property="og:title" content="Gradient Ascent: learn AI in a 3D game, from maths to research"><meta property="og:description" content="Learn AI by climbing a 3D mountain: 19 islands from school maths to open research, with 19 interactive labs, 133 short lessons and seven bosses. Free, no account."><meta property="og:url" content="https://gradient-ascent.timb.dev/"><meta property="og:image" content="https://gradient-ascent.timb.dev/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Floating clay islands from the game, with the title Gradient Ascent"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://gradient-ascent.timb.dev/#site", "name": "Gradient Ascent", "url": "https://gradient-ascent.timb.dev/", "description": "Learn AI by climbing a 3D mountain: 19 islands from school maths to open research, with 19 interactive labs, 133 short lessons and seven bosses. Free, no account.", "inLanguage": "en", "author": {"@type": "Person", "name": "Tim Borovkov", "url": "https://timb.dev"}}, {"@type": ["VideoGame", "LearningResource"], "name": "Gradient Ascent", "url": "https://gradient-ascent.timb.dev/", "description": "Learn AI by climbing a 3D mountain: 19 islands from school maths to open research, with 19 interactive labs, 133 short lessons and seven bosses. Free, no account.", "image": "https://gradient-ascent.timb.dev/og.jpg", "inLanguage": "en", "genre": "Educational", "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any", "playMode": "SinglePlayer", "learningResourceType": "Interactive game", "educationalLevel": "Beginner to advanced", "teaches": ["Mathematics for machine learning", "Machine learning", "Deep learning", "Generative AI", "Reinforcement learning", "AI systems"], "isAccessibleForFree": true, "license": "https://opensource.org/license/mit", "author": {"@type": "Person", "name": "Tim Borovkov", "url": "https://timb.dev"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Josefin+Sans:wght@500;600;700&family=STIX+Two+Text:ital@1&display=swap">
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-view="welcome">
+<canvas id="gl" aria-label="Three-dimensional view. Drag to look around, scroll or pinch to zoom."></canvas>
+<p id="load">Raising the mountain…</p>
+<nav id="top">
+ <button class="me" data-a="journal" aria-label="Open journal"><b id="lv">1</b><span><strong id="rank">Scalar</strong><small id="xp">0 / 80 XP</small><i><em id="xpb"></em></i></span></button>
+ <div class="tools">
+  <button data-a="islands" aria-label="Islands" title="Islands"><svg viewBox="0 0 24 24"><path d="M2 19L9 6l4 7 2-3 7 9z"/></svg><span>Islands</span></button>
+  <button data-a="quests" aria-label="Build quests" title="Build quests"><svg viewBox="0 0 24 24"><path d="M4 20l9-9M11 5l8 8M14 3l7 7-3 3-7-7z"/></svg><span>Build quests</span></button>
+  <button data-a="review" aria-label="Review" title="Review"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.500 5.800M4 12V6M4 12h6"/></svg><span>Review</span><em id="rv" hidden></em></button>
+  <button data-a="library" aria-label="Library" title="Library"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM10 4h4v16h-4zM15 5l4-1 3 15-4 1z"/></svg><span>Library</span></button>
+  <button data-a="mute" class="ic"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="x" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+ </div>
+</nav>
+<main id="hello"><h1>Gradient Ascent</h1><p>Climb from fractions to the open questions of artificial intelligence. Each of the 19 islands holds a lab to play with and lessons to learn. Every lesson you learn grows a tree.</p><button class="pri" data-a="start">Start climbing</button><p class="fine">All islands are open from the start, so skip ahead whenever you like. Prefer reading? <a href="learn/">Every lesson as text</a>.</p></main>
+<section id="card" aria-live="polite"></section>
+<nav id="rail" aria-label="Islands, summit first"></nav>
+<aside id="panel"></aside>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<noscript><p>The game needs JavaScript. <a href="learn/">Every lesson is also a plain page</a>.</p></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="js/data1.js"></script><script src="js/data2.js"></script><script src="js/kit.js"></script><script src="js/labs.js"></script><script src="js/figs.js"></script><script src="js/world.js"></script><script src="js/game.js"></script>
+<script src="analytics.js" async></script>
+</body></html>
