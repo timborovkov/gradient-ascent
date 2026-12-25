@@ -28,3 +28,8 @@ for (const f of pages) {
   }
 }
 console.log(pages.length + ' pages checked');
+const manifest = JSON.parse(fs.readFileSync(path.join(SITE, 'manifest.webmanifest'), 'utf8'));
+assert(manifest.name && manifest.start_url && manifest.display === 'standalone', 'manifest.webmanifest is incomplete');
+for (const ic of manifest.icons) assert(fs.existsSync(path.join(SITE, ic.src)), 'manifest icon missing: ' + ic.src);
+assert(fs.existsSync(path.join(SITE, 'sw.js')), 'sw.js is missing');
+console.log('PWA manifest and service worker checked');
