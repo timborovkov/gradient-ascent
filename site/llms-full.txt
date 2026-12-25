@@ -17,8 +17,8 @@ A fraction, a decimal, and a percentage all answer the same question: how large 
 
 Worked example: Suppose a model makes mistakes on 4% of emails, and an update brings that down to 3%. In absolute terms, the error dropped by 1 percentage point (4% − 3%). Relative to the original 4% error, however, 1/4 = 0.25, so you eliminated 25% of the model's mistakes.
 
-Q: A model's error rate drops from 4% to 3%. What is the relative reduction in error?
-A: 25% — Relative change divides the drop (1 point) by the starting error (4 points): 1/4 = 25%. The 1% figure is the absolute difference in percentage points, not the relative reduction.
+Q: A model's error rate drops from 5% to 4%. What is the relative reduction in error?
+A: 20% — Relative change divides the drop (1 point) by the starting error (5 points): 1/5 = 20%. The 1% figure is the absolute difference in percentage points, not the relative reduction.
 
 ### Algebra: equations, inequalities and polynomials
 
@@ -107,8 +107,8 @@ Think of these four objects by how many directions you need to index into them: 
 
 Worked example: Suppose you represent each word in a sentence as a vector of 512 numbers, and you pad every sentence to 100 words. One sentence is then a 100 × 512 matrix. Grouping 8 sentences together for parallel processing adds a batch axis up front, giving a 3D tensor of shape 8 × 100 × 512.
 
-Q: You have a batch of 8 sentences, each 100 tokens long, where every token is represented by a 512-number vector. What is the tensor's shape?
-A: 8 × 100 × 512 — Each dimension gets its own axis in the shape: batch size (8), sequence length (100), and vector size (512). You do not add dimensions together or flatten them unless you explicitly reshape the tensor.
+Q: You have a batch of 16 sentences, each 64 tokens long, where every token is represented by a 768-number vector. What is the tensor's shape?
+A: 16 × 64 × 768 — Each dimension gets its own axis in the shape: batch size (16), sequence length (64), and vector size (768). You do not add dimensions together or flatten them unless you explicitly reshape the tensor.
 
 ### Dot products, norms and distances
 
@@ -131,8 +131,8 @@ Matrix multiplication is not just an arbitrary grid rule—it is a fast way to c
 
 Worked example: Let A be a 3 × 4 matrix (3 rows, 4 columns) and B be a 4 × 2 matrix (4 rows, 2 columns). The inner dimensions both equal 4, so every 4-element row of A can dot cleanly with every 4-element column of B. With 3 rows from A and 2 columns from B, the resulting product AB has shape 3 × 2 (6 entries total).
 
-Q: Matrix A has shape 3 × 4 and matrix B has shape 4 × 2. What is the shape of the product AB?
-A: 3 × 2 — The inner dimensions (4 and 4) match, so the multiplication is valid, and the outer dimensions (3 rows from A and 2 columns from B) give the resulting 3 × 2 shape.
+Q: Matrix A has shape 5 × 3 and matrix B has shape 3 × 7. What is the shape of the product AB?
+A: 5 × 7 — The inner dimensions (3 and 3) match, so the multiplication is valid, and the outer dimensions (5 rows from A and 7 columns from B) give the resulting 5 × 7 shape.
 
 ### Linear transformations, bases and dimension
 
@@ -221,8 +221,8 @@ When one function feeds into another, their rates of change multiply along the p
 
 Worked example: Follow the scene's chain: u = 3x + 1 and y = u². Here du/dx = 3 (u grows 3× as fast as x) and dy/du = 2u (y grows 2u times as fast as u). Multiplying them gives dy/dx = 2u × 3 = 6u = 6(3x + 1).
 
-Q: Using the chain rule, what is the derivative of y = (3x + 1)² with respect to x?
-A: 6(3x + 1) — Differentiate the outer square to get 2(3x + 1), then multiply by the derivative of the inner expression 3x + 1 (which is 3), yielding 6(3x + 1). Forgetting the inner factor of 3 is the most common chain-rule mistake.
+Q: Using the chain rule, what is the derivative of y = (5x − 2)² with respect to x?
+A: 10(5x − 2) — Differentiate the outer square to get 2(5x − 2), then multiply by the derivative of the inner expression 5x − 2 (which is 5), yielding 10(5x − 2). Forgetting the inner factor of 5 is the most common chain-rule mistake.
 
 ### Taylor series and local approximations
 
@@ -245,8 +245,8 @@ Real models rarely depend on just one number—a neural network's loss depends o
 
 Worked example: Take f(x, y) = x²y + 5y and compute ∂f/∂x. Treating y as an ordinary constant, the derivative of x² times y is 2xy, and the constant term 5y has derivative 0, leaving ∂f/∂x = 2xy. At the point (x = 3, y = 2), nudging x upward increases f at a rate of 2 × 3 × 2 = 12.
 
-Q: For the multivariable function f(x, y) = x²y, what is the partial derivative ∂f/∂x?
-A: 2xy — Hold y fixed as a constant multiplier while differentiating x² to get 2x, giving 2xy. Notice that x² is ∂f/∂y (holding x fixed), not ∂f/∂x.
+Q: For the multivariable function f(x, y) = x³y², what is the partial derivative ∂f/∂x?
+A: 3x²y² — Hold y² fixed as a constant multiplier while differentiating x³ to get 3x², giving 3x²y². Notice that 2x³y is ∂f/∂y (holding x fixed), not ∂f/∂x.
 
 ### Gradients, Jacobians and Hessians
 
@@ -287,8 +287,8 @@ Conditioning shrinks your universe to only the cases where event B actually occu
 
 Worked example: Suppose a rare disease affects 1 in 1,000 people, and a test catches 100% of real cases (1 red person) but has a 1% false-positive rate on healthy people (about 10 gold people out of 999). In total, 11 people test positive, and only 1 of them actually has the disease. So P(sick | positive) = 1 / 11 ≈ 9%, not 99%.
 
-Q: A disease affects 1 in 1,000 people. A test detects 100% of true cases and has a 1% false-positive rate on healthy people. If you test positive, roughly how likely is it that you have the disease?
-A: About 9% — Out of 1,000 people, 1 is sick and tests positive, while roughly 10 healthy people falsely test positive. Being 1 of those 11 positive results gives a chance of 1/11 ≈ 9%, showing why ignoring the base rate P(A) leads to huge errors.
+Q: A condition affects 1 in 100 people. A test detects 100% of true cases and has a 4% false-positive rate on healthy people. If you test positive, roughly how likely is it that you have the condition?
+A: About 20% — Out of 1,000 people, 10 have the condition and test positive, while roughly 40 healthy people (4% of 990) falsely test positive. Being 10 out of 50 positive results gives 10/50 = 20%, showing why ignoring the base rate P(A) leads to huge errors.
 
 ### Independence and random variables
 
@@ -335,7 +335,7 @@ A handful of named distributions cover most of what you meet in machine learning
 
 Worked example: Imagine a language model with a 50,000-word vocabulary predicting the next word after "The cat sat on the". Its final layer outputs 50,000 non-negative numbers summing to 1—say 0.62 for "mat", 0.18 for "couch", 0.05 for "floor", and tiny slices for the rest. That list of 50,000 probabilities is a single categorical distribution.
 
-Q: When a language model predicts the next token from a vocabulary of 50,000 possible tokens, which probability distribution does it output?
+Q: An image classifier assigns probabilities summing to 1 across 10 possible animal species for a photo. Which probability distribution does it output?
 A: Categorical — Choosing one outcome from K discrete options with arbitrary probabilities summing to 1 is the exact definition of a categorical distribution. A binomial counts successes across repeated yes/no trials, and a Gaussian describes a continuous number.
 
 ### Law of large numbers and central limit theorem
@@ -401,8 +401,8 @@ Instead of picking a single best guess for θ, Bayesian inference keeps an entir
 
 Worked example: Imagine testing whether a new recommendation algorithm improves clicks over the old one, and you get p = 0.03. That means if the new algorithm actually had zero true effect, you would see a lift this large (or larger) only 3% of the time by sheer luck. It does not mean there is a 97% chance the new algorithm is better—that requires knowing your prior odds via Bayes' theorem.
 
-Q: An experiment reports a p-value of 0.03. What does this number actually mean?
-A: Data this extreme would occur 3% of the time if the null hypothesis were true — A p-value is P(data this extreme | null is true), not P(null is true | data). Confusing those two conditional probabilities is one of the most common misreadings in applied statistics.
+Q: An experiment reports a p-value of 0.04. What does this number actually mean?
+A: Data this extreme would occur 4% of the time if the null hypothesis were true — A p-value is P(data this extreme | null is true), not P(null is true | data). Confusing those two conditional probabilities is one of the most common misreadings in applied statistics.
 
 ### Bias–variance trade-off and regression
 
@@ -455,8 +455,8 @@ Big O measures how an algorithm's runtime or memory scales as inputs grow, ignor
 
 Worked example: Suppose processing 1,000 tokens takes 1 million attention comparisons (1,000²). Quadrupling the context to 4,000 tokens makes an O(n) step only 4× slower, but O(n²) attention jumps by 4² = 16× to 16 million comparisons.
 
-Q: Standard self-attention costs O(n²) in sequence length. If 1,000 tokens take 1 unit of attention work, roughly how much work do 4,000 tokens take?
-A: 16 units — Because attention scales with n², multiplying the sequence length by 4 multiplies the work by 4² = 16.
+Q: Standard self-attention costs O(n²) in sequence length. If 2,000 tokens take 1 unit of attention work, roughly how much work do 6,000 tokens take?
+A: 9 units — Because attention scales with n², tripling the sequence length from 2,000 to 6,000 multiplies the work by 3² = 9.
 
 ### Trees, graphs, heaps and hash tables
 
@@ -917,8 +917,8 @@ Choosing the right loss function tells the network what "better" actually means:
 
 Worked example: Suppose your training set has N = 10,000 labelled images and you want an effective batch size of B = 100, which runs 10,000 / 100 = 100 updates per epoch (300 updates over 3 epochs). If your GPU only fits a micro-batch of 25 images, setting gradient accumulation to 4 runs 4 micro-batches and averages their gradients before each step—giving the exact same effective batch size of 25 × 4 = 100 in a quarter of the activation memory.
 
-Q: You train a model on 10,000 examples with a mini-batch size of 100 for 3 epochs. How many gradient update steps does the optimiser perform?
-A: 300 updates — Each epoch divides the 10,000 examples into 10,000 / 100 = 100 mini-batches, performing one gradient update per batch. Repeating that full pass for 3 epochs gives 3 × 100 = 300 updates in total.
+Q: You train a model on 6,000 examples with an effective mini-batch size of 100 for 4 epochs. How many gradient update steps does the optimiser perform?
+A: 240 updates — Each epoch divides the 6,000 examples into 6,000 / 100 = 60 mini-batches, performing one gradient update per batch. Repeating that full pass for 4 epochs gives 4 × 60 = 240 updates in total.
 
 ### Transfer learning and fine-tuning
 
@@ -983,8 +983,8 @@ Not all data lives on neat grids like images or lines like text—molecules, soc
 
 Worked example: In a drug molecule where atoms are nodes and bonds are edges, after 1 round of message passing a carbon atom knows its direct bonding partners. After 3 rounds it sees atoms up to 3 bonds away—enough to identify an entire functional group—whereas 12 rounds might blur atoms at opposite ends of the molecule into nearly identical vectors.
 
-Q: After 3 rounds of standard message passing in a graph neural network, which part of the graph can influence a given node's representation?
-A: All nodes located up to 3 edges (hops) away from that node — Each message-passing layer expands a node's receptive field by one hop along graph edges, just as the glowing pulse spreads outward in the animation. After k rounds, information from every node within distance k can reach the target node.
+Q: After 4 rounds of standard message passing in a graph neural network, which part of the graph can influence a given node's representation?
+A: All nodes located up to 4 edges (hops) away from that node — Each message-passing layer expands a node's receptive field by one hop along graph edges, just as the glowing pulse spreads outward in the animation. After k rounds, information from every node within distance k can reach the target node.
 
 ### Autoencoders and latent bottlenecks
 
@@ -1511,8 +1511,8 @@ Introductory probability treats discrete outcomes like dice rolls (sums) and con
 
 Worked example: Throw an infinitely sharp dart uniformly onto the interval [0, 1]. Any interval gets probability equal to its length, so [0.4, 0.6] has probability 0.2, while the single point 0.5 has length 0 — giving P(dart = 0.5) = 0, even though the dart must land on some exact number!
 
-Q: A dart lands uniformly at random on the interval [0, 1]. What is the probability that it hits exactly 0.5?
-A: 0, even though landing on 0.5 is still possible — A single point has zero length (measure zero) inside a continuous interval, so its probability is 0 without being impossible.
+Q: A random number is drawn uniformly from the continuous interval [0, 10]. What is the probability that it equals 3.14 exactly?
+A: 0, even though landing on 3.14 is still possible — A single point has zero length (measure zero) inside a continuous interval, so its probability is 0 without being impossible.
 
 ### Functional analysis and kernel spaces
 
