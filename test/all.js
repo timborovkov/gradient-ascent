@@ -3,8 +3,8 @@ const assert = require('assert'), fs = require('fs'), path = require('path'), { 
 const { WORLDS, PARTS, TOPICS, LABS, FIG, LIB } = require('../tools/content.js'), SITE = path.join(__dirname, '../site');
 assert.equal(WORLDS.length, 19); assert.equal(Object.keys(TOPICS).length, 133); assert.equal(PARTS.length, 7);
 for (const t of Object.values(TOPICS)) {
-  assert(t.name && t.f && t.text && t.q, t.id + ' is missing text');
-  assert(t.o.length === 3 && new Set(t.o).size === 3, t.id + ' needs three different answers');
+  assert(t.name && t.f && t.read && t.text && t.ex && t.q && t.why, t.id + ' is missing text');
+  assert(t.o.length === 3 && t.o.every(Boolean) && new Set(t.o).size === 3, t.id + ' needs three different non-empty answers');
   assert(FIG[t.id]?.[0], t.id + ' has no illustration');
 }
 for (const w of WORLDS) {
