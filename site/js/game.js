@@ -46,7 +46,7 @@ const stops=()=>({full:8,half:innerHeight*.44,peek:innerHeight-peekH()});
 const peekH=()=>['.grab','header','.tabs'].reduce((a,q)=>a+($('#panel '+q)?.offsetHeight||0),0)+4;
 const layout=()=>{const w=innerWidth,wide=w>=760;Stage.still=!wide&&sheet==='full'&&(view==='island'||view==='boss');const P=Stage.pad;P.l=P.r=P.t=P.b=0;if(view==='map'){if(wide){P.r=60;P.b=60;P.l=Math.min(300,w*.37)}else{P.b=$('#card').offsetHeight*.92;P.t=50}}else if(view==='island'||view==='boss'){if(wide)P.r=$('#panel').offsetWidth;else{const k=peekH();$('#panel').style.setProperty('--peek',k+'px');P.b=sheet==='peek'?k:innerHeight*.56}P.t=wide?0:56}else if(view==='welcome'){if(wide)P.l=w*.36;else P.b=innerHeight*.36}};
 addEventListener('resize',layout);
-const show=v=>{view=v;document.body.dataset.view=v;const p=PARTS[WORLDS[cur].part];document.body.style.setProperty('--pop',p.pop);document.body.style.setProperty('--land',p.land);document.body.style.setProperty('--bot',p.bot);document.body.style.setProperty('--rock',p.rock);layout()};
+const show=v=>{view=v;document.body.dataset.view=v;const p=PARTS[WORLDS[cur].part];document.body.style.setProperty('--pop',p.pop);document.body.style.setProperty('--land',p.land);document.body.style.setProperty('--bot',p.bot);document.body.style.setProperty('--rock',p.rock);$('meta[name=theme-color]')?.setAttribute('content',p.top);layout()};
 const seen=v=>dispatchEvent(new CustomEvent('open-view',{detail:v}));// analytics.js listens on the live site
 // moving between map, island, lesson and boss adds a step for the Back button; moving from lesson to lesson does not
 let routing=false;const kind=h=>h.split('-')[0],setHash=h=>{const c=location.hash.slice(1);if(routing||c===h)return;try{history[kind(c)===kind(h)?'replaceState':'pushState'](null,'',h?'#'+h:location.pathname+location.search)}catch{}};
@@ -153,4 +153,5 @@ const boot=d=>{d=d||{};try{cur=Math.max(0,Math.min(18,+localStorage.getItem(KEY+
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({view:view==='boss'?'map':view,cur,tab,topic,chat:Object.fromEntries(Object.entries(chat).map(([k,v])=>[k,v.filter((m,i)=>m.t!=='Thinking…'&&v[i+1]?.t!=='Thinking…')])),q:$('#askq')?.value||''}));
 let booted=false;const go=d=>{if(booted)return;booted=true;boot(d)};setTimeout(go,8000);
 const fonts=Promise.race([document.fonts?.load?document.fonts.load('600 56px Figtree'):0,new Promise(r=>setTimeout(r,1500))]).catch(()=>{});fonts.then(()=>hot?.ready?hot.ready(go):go(hot?.data));
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }

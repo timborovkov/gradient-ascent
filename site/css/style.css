@@ -1,7 +1,7 @@
 /* A night-to-dawn game world: one palette in both viewer themes. --pop, --land, --bot and --rock follow the current part. */
 :root{--pw:clamp(340px,34vw,560px);color-scheme:light;--ink:#2a1a40;--soft:#665a78;--paper:#fffdfb;--tint:#f4eff7;--gold:#ffc247;--pop:#1f8a8c;--land:#f6a585;--bot:#ffdcb8;--rock:#b8575a;--head:"Josefin Sans","Avenir Next",Futura,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{--wash:color-mix(in srgb,var(--land) 38%,white);background:var(--bot);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
 #gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0}#gl:active{cursor:grabbing}
 .no3d #gl{background:linear-gradient(var(--land),var(--bot))}
@@ -155,3 +155,7 @@ p{text-wrap:pretty}
 .mh{display:flex;justify-content:space-between;align-items:center}.mh .link{margin:-10px 0}.why{font-weight:400;margin-top:8px;padding-top:8px;border-top:1px solid rgba(42,26,64,.16)}.ctl [hidden]{display:none}
 
 #hello a,dialog p a{color:inherit;text-underline-offset:3px}
+/* standalone PWA safe areas */
+#top{top:calc(14px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left));right:calc(16px + env(safe-area-inset-right))}
+#toast{top:calc(84px + env(safe-area-inset-top))}
+@media(max-width:759px){#top{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right))}#card,#hello{left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom))}#panel[data-sheet=full]{top:var(--y,calc(8px + env(safe-area-inset-top)))}dialog{max-height:calc(100% - 10px - env(safe-area-inset-top))}#toast{top:calc(72px + env(safe-area-inset-top))}}
